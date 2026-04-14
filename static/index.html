@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISMS-P 인증기준 점검</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Step 1: 기본 정보 -->
+  <div id="setup" class="step active">
+    <h1>ISMS-P 인증기준 점검</h1>
+    <p class="subtitle">정보보호 및 개인정보보호 관리체계 자체점검 도구</p>
+    <div class="form-group">
+      <label for="orgName">조직명 <span class="req">*</span></label>
+      <input type="text" id="orgName" placeholder="예: OOO 주식회사">
+    </div>
+    <div class="form-group">
+      <label for="scope">인증범위 (선택)</label>
+      <input type="text" id="scope" placeholder="예: 전사 정보시스템 및 개인정보 처리 서비스">
+    </div>
+    <div class="form-group">
+      <label>점검 도메인</label>
+      <div class="domain-select">
+        <label><input type="checkbox" value="1" checked> 1. 관리체계 수립 및 운영 (16)</label>
+        <label><input type="checkbox" value="2" checked> 2. 보호대책 요구사항 (64)</label>
+        <label><input type="checkbox" value="3" checked> 3. 개인정보 처리 단계별 요구사항 (22)</label>
+      </div>
+    </div>
+    <button id="startBtn" class="btn-primary">점검 시작</button>
+  </div>
+
+  <!-- Step 2: 점검 -->
+  <div id="checklist" class="step">
+    <div class="check-header">
+      <div class="progress-info">
+        <span id="progressText">0 / 0</span>
+        <span id="complianceRate">준수율: -</span>
+      </div>
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <div class="domain-tabs" id="domainTabs"></div>
+    </div>
+    <div id="controlList"></div>
+    <div class="check-footer">
+      <button id="bulkNa" class="btn-secondary">남은 항목 모두 해당없음</button>
+      <button id="submitBtn" class="btn-primary">보고서 생성</button>
+    </div>
+  </div>
+
+  <!-- Step 3: 결과 -->
+  <div id="result" class="step">
+    <h2>점검 완료</h2>
+    <div id="summary"></div>
+    <div class="result-actions">
+      <button id="downloadBtn" class="btn-primary">마크다운 보고서 다운로드</button>
+      <button id="restartBtn" class="btn-secondary">다시 점검</button>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
